@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaStack™ | Next-Gen Web Architecture</title>
+    <style>
+        :root {
+            --bg-color: #0b0a0f;
+            --card-bg: #13111a;
+            --accent-purple: #8a2be2;
+            --accent-blue: #00bfff;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --border-color: #231f33;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(11, 10, 15, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links .console-btn {
+            background: rgba(255,255,255,0.05);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .nav-links .console-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--accent-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 24px 60px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .brand-badge {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            padding: 1px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+        }
+
+        .brand-badge span {
+            background: var(--bg-color);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            letter-spacing: 0.05em;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+            max-width: 800px;
+            background: linear-gradient(180deg, #fff 0%, #a3a3a3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            background: #ffffff;
+            color: #000000;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.02);
+        }
+
+        /* Grid Framework Section Header */
+        .section-header {
+            text-align: center;
+            padding-top: 60px;
+            margin-bottom: -20px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* Bento Grid Showcase */
+        .portfolio-grid {
+            max-width: 1100px;
+            margin: 40px auto 80px auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+
+        .grid-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px;
+            transition: border-color 0.3s ease;
+        }
+
+        .grid-card:hover {
+            border-color: var(--accent-purple);
+        }
+
+        .col-12 { grid-column: span 12; }
+        .col-6 { grid-column: span 6; }
+        .col-4 { grid-column: span 4; }
+
+        .grid-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .grid-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .grid-card ul {
+            list-style: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .grid-card ul li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 16px;
+        }
+
+        .grid-card ul li::before {
+            content: "•";
+            color: var(--accent-blue);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background-color: #1e1b29;
+            color: var(--accent-blue);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact-footer {
+            text-align: center;
+            padding: 80px 24px;
+            border-top: 1px solid var(--border-color);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-footer h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .email-link {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .col-12, .col-6, .col-4 { grid-column: span 12; }
+            nav { padding: 20px; }
+            .nav-links { gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Responsive Navigation Bar -->
+    <nav>
+        <a href="#" class="nav-logo">NovaStack™</a>
+        <div class="nav-links">
+            <a href="#ecosystem">Ecosystem</a>
+            <a href="#blueprints">Blueprints</a>
+            <a href="mailto:build.glitch@proton.me" class="console-btn">Console</a>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <section class="hero">
+        <div class="brand-badge"><span>NOVASTACK™</span></div>
+        <h1>We build the digital infrastructure for what's next.</h1>
+        <p>High-performance web applications engineered for speed, scalability, and absolute revenue generation.</p>
+        <a href="mailto:build.glitch@proton.me" class="cta-button">Initiate Project</a>
+    </section>
+
+    <!-- Section Heading: Ecosystem -->
+    <div class="section-header" id="ecosystem">
+        <h2>Active Ecosystem</h2>
+    </div>
+
+    <!-- Bento Grid Showcase -->
+    <main class="portfolio-grid">
+        <div class="grid-card col-12">
+            <div class="tag" style="margin-bottom: 12px; display: inline-block;">VENTURE</div>
+            <h3>JanHacks™ 2027</h3>
+            <p>Secured $5,760 in corporate sponsorships from global firms including .xyz Domains, CodeCrafters, and InterviewCake. Engineered custom pipelines to process traffic telemetry and asset compliance flawlessly.</p>
+            <div class="tech-tags">
+                <span class="tag">Production Architecture</span>
+                <span class="tag">Telemetry Tracking</span>
+                <span class="tag">Sponsorship Ops</span>
+            </div>
+        </div>
+
+        <div class="grid-card col-6">
+            <div class="tag" style="margin-bottom: 12px; display: inline-block;">PLATFORM</div>
+            <h3>The Sunday Glitch</h3>
+            <p>A high-performance web framework utilizing custom semantic layout components and privacy-focused user traffic analytics.</p>
+            <div class="tech-tags">
+                <span class="tag">HTML5 / CSS3</span>
+                <span class="tag">Umami Analytics</span>
+                <span class="tag">GoatCounter</span>
+            </div>
+        </div>
+
+        <div class="grid-card col-6">
+            <div class="tag" style="margin-bottom: 12px; display: inline-block;">INFRASTRUCTURE</div>
+            <h3>Edge Cloud Networks</h3>
+            <p>Distributed lightweight static enterprise systems deployed globally across high-speed content delivery pipelines.</p>
+            <div class="tech-tags">
+                <span class="tag">GitHub Pages</span>
+                <span class="tag">Netlify Cloud</span>
+                <span class="tag">Cloudflare Nodes</span>
+              <span class="tag">Vercel Pipelines</span>
+            </div>
+        </div>
+<!-- Section Heading: Blueprints Grid Intercept -->
+<div class="grid-card col-12" id="blueprints" style="background: linear-gradient(180deg, #13111a 0%, #1a1726 100%);">
+    <div class="tag" style="margin-bottom: 12px; display: inline-block;">FINANCIAL BLUEPRINTS</div>
+    <h3>B2B Operational Model</h3>
+    <p>Predictable pricing parameters engineered for lightning-fast deployments and enterprise execution:</p>
+    <div class="tech-tags" style="margin-bottom: 10px;">
+        <span class="tag">Base Infrastructure Tier: $150</span>
+        <span class="tag">Performance Modules: $25 - $50</span>
+        <span class="tag">7-Day Express SLA: +$60</span>
+        <span class="tag">Retainer Sprint Programs Available</span>
+    </div>
+</div>
+
+<div class="grid-card col-12">
+    <div class="tag" style="margin-bottom: 12px; display: inline-block;">RETAINER PROGRAM</div>
+    <h3>Operational Maintenance Framework ($25–$50/mo)</h3>
+    <p>Continuous optimization engines deployed directly to verify system stability, conversion metrics, and visibility:</p>
+    <ul>
+        <li><strong>Telemetry Audits:</strong> Comprehensive monthly analytics and visitor conversion reports via Umami and GoatCounter channels (custom integrations available for an extra $10).</li>
+        <li><strong>Code Adjustments:</strong> Prompt deployment of copywriting enhancements, content adjustments, licenses, and asset updates.</li>
+        <li><strong>SEO/AEO Engineering:</strong> Continuous optimization blocks to maximize discoverability across traditional search networks and LLM crawlers.</li>
+        <li><strong>Reliability Diagnostics:</strong> Server checkups, link validation, and ongoing verification of lightning-fast loading speeds on edge nodes.</li>
+    </ul>
+</div>
+</main>
+
+<footer class="contact-footer">
+<h2>Secure Operations Desk</h2>
+<p style="color: var(--text-muted); margin-bottom: 16px;">Direct encrypted routing for enterprise inquiries and layout boarding.</p>
+<a href="mailto:build.glitch@proton.me" class="email-link">build.glitch@proton.me</a>
+  <div style="text-align: center; padding: 40px 24px 0 24px; border-top: 1px solid var(--border-color); max-width: 800px; margin: 40px auto 0 auto;">
+        <p style="color: var(--text-muted); font-size: 0.85rem; letter-spacing: 0.02em; font-weight: 500; line-height: 1.6;">
+            &copy; 2026 Nazim Kalim Shaikh &bull; 13-year-old Software Dev &bull; Founder of The Sunday Glitch&trade; &bull; Host and Organizer of JanHacks&trade; 2027. All Rights Reserved.
+        </p>
+    </div>
+</footer>
